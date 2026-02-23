@@ -1,0 +1,512 @@
+/* ===== style.css ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at 30% 10%, #0d021f, #000000 80%);
+  color: #f0f0ff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ----- animated background (particles + moving gradient) ----- */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.particles::before,
+.particles::after {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: rgba(150, 80, 255, 0.2);
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: float 20s infinite alternate ease-in-out;
+}
+
+.particles::before {
+  top: 5%;
+  left: -5%;
+  background: #6d3b9d50;
+}
+
+.particles::after {
+  bottom: 0%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  background: #2f4bff30;
+  filter: blur(80px);
+  animation-duration: 25s;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.3; }
+  100% { transform: translateY(-120px) translateX(40px) scale(1.2); opacity: 0.7; }
+}
+
+.gradient-move {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 70% 30%, rgba(156, 39, 176, 0.2) 0%, transparent 50%),
+              radial-gradient(circle at 20% 80%, rgba(41, 98, 255, 0.25) 0%, transparent 55%);
+  z-index: -1;
+  animation: shiftGradient 16s infinite alternate;
+}
+
+@keyframes shiftGradient {
+  0% { opacity: 0.4; background-position: 0% 0%; }
+  100% { opacity: 1; background-position: 15% 15%; }
+}
+
+/* ----- sticky navbar (glass) ----- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px) saturate(180%);
+  background: rgba(10, 5, 25, 0.4);
+  border-bottom: 1px solid rgba(200, 130, 255, 0.25);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5), 0 0 20px rgba(160, 100, 255, 0.3);
+  transition: all 0.3s;
+}
+
+.navbar.scrolled {
+  background: rgba(8, 3, 18, 0.75);
+  box-shadow: 0 8px 30px rgba(180, 0, 255, 0.4);
+  border-bottom: 1px solid #b45aff;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #ffffff, #d4a5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 15px #aa5cff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  color: #ececff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.2s;
+  font-size: 1.1rem;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 4px;
+}
+
+.nav-links a:hover {
+  color: white;
+  text-shadow: 0 0 12px #d7b0ff;
+  border-bottom-color: #b77aff;
+  transform: translateY(-2px);
+}
+
+/* ----- section fade-in (scroll animation) ----- */
+section {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 80px 5%;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.9s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ----- glass card effect ----- */
+.glass-card {
+  background: rgba(20, 10, 40, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(180, 130, 255, 0.25);
+  border-radius: 32px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 30px rgba(160, 100, 255, 0.3);
+  transition: all 0.3s;
+}
+
+.glass-card:hover {
+  box-shadow: 0 25px 50px rgba(0,0,0,0.8), 0 0 45px #c47aff;
+  border-color: rgba(200, 140, 255, 0.7);
+  transform: translateY(-8px) scale(1.01);
+}
+
+/* ----- buttons ----- */
+.btn {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(200, 130, 255, 0.7);
+  padding: 14px 38px;
+  border-radius: 50px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  box-shadow: 0 0 20px rgba(188, 100, 255, 0.5);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #a34cff50;
+  border-color: #e3b0ff;
+  box-shadow: 0 0 40px #c37aff, 0 8px 15px rgba(0,0,0,0.6);
+  transform: scale(1.06);
+}
+
+h1, h2, h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  background: linear-gradient(to right, #ffffff, #cfaaff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+/* ----- hero with profile image ----- */
+.hero-container {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero-text {
+  flex: 1 1 350px;
+}
+
+.hero-text h1 {
+  font-size: clamp(2.2rem, 6vw, 4.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: 0 0 25px #bc7aff;
+}
+
+.hero-tagline {
+  font-size: 1.4rem;
+  margin: 20px 0 35px;
+  color: #d2c0ff;
+}
+
+.hero-profile {
+  flex: 0 0 300px;
+  text-align: center;
+}
+
+.hero-profile img {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 50%;
+  border: 4px solid rgba(200, 130, 255, 0.7);
+  box-shadow: 0 0 60px #b155ff, 0 20px 40px black;
+  object-fit: cover;
+  aspect-ratio: 1/1;
+  transition: 0.4s;
+}
+
+.hero-profile img:hover {
+  transform: scale(1.02);
+  border-color: #e3adff;
+  box-shadow: 0 0 80px #cd88ff;
+}
+
+/* ----- about ----- */
+.about-text {
+  font-size: 1.25rem;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+/* ----- services cards ----- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 35px;
+  margin-top: 40px;
+}
+
+.service-card {
+  padding: 40px 20px;
+  text-align: center;
+  border-radius: 40px;
+}
+
+.service-card i {
+  font-size: 3.8rem;
+  background: linear-gradient(145deg, #f0d0ff, #b477ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 20px #b155ff);
+}
+
+.service-card h3 {
+  font-size: 1.9rem;
+  margin-bottom: 15px;
+}
+
+/* ----- portfolio ----- */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.portfolio-item {
+  border-radius: 30px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(180, 130, 255, 0.4);
+  aspect-ratio: 1 / 1.2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-shadow: 0 15px 30px -10px black;
+  transition: 0.3s;
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+  transition: 0.5s;
+}
+
+.portfolio-item .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(40,10,70,0.9) 0%, transparent 60%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-weight: 600;
+  font-size: 1.5rem;
+  backdrop-filter: blur(4px);
+}
+
+.portfolio-item:hover .overlay {
+  opacity: 1;
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.1);
+  filter: brightness(0.9) hue-rotate(10deg);
+}
+
+/* ----- contact section (form + info side by side) ----- */
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.contact-form {
+  flex: 1 1 380px;
+  padding: 45px 40px;
+  border-radius: 50px;
+}
+
+.contact-info {
+  flex: 0 1 300px;
+  padding: 40px 30px;
+  border-radius: 50px;
+}
+
+.contact-info h3 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #e2c4ff;
+}
+
+.contact-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.3rem;
+  border-bottom: 1px dashed #b77aff;
+  transition: 0.2s;
+}
+
+.contact-link:hover {
+  color: #e2b9ff;
+  border-bottom-style: solid;
+  text-shadow: 0 0 12px white;
+}
+
+.input-group {
+  margin-bottom: 25px;
+}
+
+input, textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(200, 140, 255, 0.4);
+  border-radius: 40px;
+  padding: 16px 25px;
+  font-size: 1rem;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  transition: 0.2s;
+}
+
+textarea {
+  border-radius: 30px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus {
+  border-color: #d997ff;
+  box-shadow: 0 0 30px #c56aff;
+  background: rgba(40, 15, 70, 0.5);
+}
+
+.submit-btn {
+  width: 100%;
+  border: none;
+  background: rgba(160, 100, 255, 0.3);
+  font-size: 1.35rem;
+  padding: 16px;
+}
+
+/* ----- footer (with phone/email & social) ----- */
+footer {
+  backdrop-filter: blur(12px);
+  background: rgba(8, 2, 18, 0.7);
+  border-top: 1px solid rgba(200, 130, 255, 0.5);
+  padding: 30px 5%;
+}
+
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.social-icons a {
+  color: #ede2ff;
+  font-size: 1.8rem;
+  margin: 0 14px 0 0;
+  transition: 0.2s;
+  display: inline-block;
+}
+
+.social-icons a:hover {
+  color: white;
+  transform: scale(1.25) translateY(-5px);
+  text-shadow: 0 0 25px #c87eff;
+}
+
+.footer-contact p {
+  margin: 8px 0;
+  font-size: 1.15rem;
+}
+
+.footer-contact a {
+  color: #f0e2ff;
+  text-decoration: none;
+  border-bottom: 1px dotted #b77aff;
+}
+
+.footer-contact a:hover {
+  color: white;
+  border-bottom-color: #eeb5ff;
+}
+
+.copyright {
+  text-align: center;
+  opacity: 0.7;
+  font-size: 0.95rem;
+  border-top: 1px solid #2f1b4a;
+  padding-top: 20px;
+}
+
+/* ----- responsive adjustments ----- */
+@media (max-width: 800px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-links {
+    gap: 1.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  h2 {
+    font-size: 2.2rem;
+  }
+  .hero-container {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .hero-profile img {
+    max-width: 260px;
+  }
+  .footer-main {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 500px) {
+  section { padding: 60px 6%; }
+  .btn { padding: 12px 28px; }
+  .contact-form { padding: 30px 20px; }
+}

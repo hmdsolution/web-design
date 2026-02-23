@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HMD Solution · digital agency</title>
+  <!-- Google Fonts + Font Awesome 6 (free) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- main CSS file (linked externally) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- animated background elements (particles + moving gradient) -->
+  <div class="particles"></div>
+  <div class="gradient-move"></div>
+
+  <!-- ===== sticky animated navbar ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="logo">HMD Solution</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION (with profile image) ===== -->
+  <section id="home">
+    <div class="hero-container">
+      <div class="hero-text">
+        <h1>Grow Your Digital Presence with HMD Solution</h1>
+        <p class="hero-tagline">We craft bold identities, motion, and code — your full-cycle digital agency.</p>
+        <a href="#contact" class="btn">Get Started <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-profile">
+        <!-- 
+          ================================================
+          EDITABLE PROFILE IMAGE (REPLACE "profile.jpg")
+          ================================================
+          Place your own image (e.g., profile.jpg) in the same folder
+          or use an absolute path. Recommended size: square 500x500
+        -->
+        <img src=logo.png alt="HMD profile" id="profileImage">
+        <!-- replace src with your own file, e.g., "profile.jpg" -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT US ===== -->
+  <section id="about">
+    <h2>About Us</h2>
+    <div class="about-text glass-card">
+      <p>HMD Solution is a creative collective of designers, video storytellers, and developers. We merge neon aesthetics with high-end functionality to deliver digital experiences that stand out. From brand identity to full‑stack web platforms, we treat every project like our own — with obsession for detail and a touch of purple glow.</p>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES (3 animated cards) ===== -->
+  <section id="services">
+    <h2>Our expertise</h2>
+    <div class="services-grid">
+      <div class="service-card glass-card">
+        <i class="fas fa-paint-brush"></i>
+        <h3>Graphic Designing</h3>
+        <p>Logos, branding, social visuals — we make your brand irresistibly aesthetic.</p>
+      </div>
+      <div class="service-card glass-card">
+        <i class="fas fa-video"></i>
+        <h3>Video Editing</h3>
+        <p>Cinematic cuts, motion graphics, color grading that pops with neon soul.</p>
+      </div>
+      <div class="service-card glass-card">
+        <i class="fas fa-code"></i>
+        <h3>Web Development</h3>
+        <p>Fast, immersive, glass‑morphism websites that feel like the future.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO (hover effects) ===== -->
+  <section id="portfolio">
+    <h2>Selected work</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <img src="https://placehold.co/600x800/2a1144/9b6bff?text=Brand+Identity" alt="project">
+        <div class="overlay">Graphic design</div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://placehold.co/600x800/1f0c38/bd93ff?text=Music+Promo" alt="project">
+        <div class="overlay">Video edit</div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://placehold.co/600x800/2d154b/d6a6ff?text=Eco+App" alt="project">
+        <div class="overlay">Web dev</div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://placehold.co/600x800/381b58/e3b2ff?text=3D+Art" alt="project">
+        <div class="overlay">Motion</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION (with form, phone, email) ===== -->
+  <section id="contact">
+    <h2>Let’s talk</h2>
+    <div class="contact-container">
+      <!-- modern contact form -->
+      <div class="contact-form glass-card">
+        <form id="sampleForm" onsubmit="event.preventDefault(); alert('✨ Thanks for reaching out. We’ll glow up your inbox soon!');">
+          <div class="input-group">
+            <input type="text" placeholder="Your name" required>
+          </div>
+          <div class="input-group">
+            <input type="email" placeholder="Email address" required>
+          </div>
+          <div class="input-group">
+            <textarea rows="4" placeholder="Tell us about your project..."></textarea>
+          </div>
+          <button type="submit" class="btn submit-btn">Send message <i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+
+      <!-- direct contact info (phone & email, clickable) -->
+      <div class="contact-info glass-card">
+        <h3><i class="fas fa-phone-alt"></i> Call us</h3>
+        <!-- 
+          ====================================================
+          EDITABLE PHONE NUMBER (replace with your own)
+          ====================================================
+        -->
+        <p><a href="tel:+1234567890" class="contact-link">+923254717088</a></p>
+
+        <h3 style="margin-top: 25px;"><i class="fas fa-envelope"></i> Email</h3>
+        <!-- 
+          ====================================================
+          EDITABLE EMAIL ADDRESS (replace with your own)
+          ====================================================
+        -->
+        <p><a href="mailto:hello@hmdsolution.com" class="contact-link">hmdsolution7@gmail.com</a></p>
+
+        <p style="margin-top: 30px; opacity:0.9;"><i class="fas fa-map-marker-alt"></i> Digital worldwide</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER with social icons, phone, Gmail ===== -->
+  <footer>
+    <div class="footer-main">
+      <div class="social-icons">
+        <a href="https://www.instagram.com/hamad.1726?igsh=aWk1NW1zcXRpYTl5" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/qr/63BW23Y2WT6KG1" aria-label="whatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.linkedin.com/in/hmd-solution-612a9b3b2" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a> 
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+      <div class="footer-contact">
+        <!-- 
+          ======================================================
+          EDITABLE PHONE & EMAIL in FOOTER (same as above)
+          ======================================================
+        -->
+        <p><i class="fas fa-phone-alt"></i> <a href="tel:+1234567890">+923254717088</a></p>
+        <p><i class="fas fa-envelope"></i> <a href="mailto:hello@hmdsolution.com">hmdsolution7@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2025 HMD Solution — digital agency. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- external JavaScript file -->
+  <script src="script.js"></script>
+  <!-- inline script to mark editable areas (already commented) -->
+</body>
+</html>
